@@ -84,6 +84,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
+  const { user } = useAuth();
+  const displayName =
+    (user?.user_metadata?.name as string | undefined) || user?.email?.split("@")[0] || "Sessão ativa";
+  const initials =
+    displayName
+      .split(/\s+/)
+      .map((part) => part[0])
+      .filter(Boolean)
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "MC";
+  const email = user?.email ?? "Conectado";
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const current = navigation.find((item) => item.to === pathname)?.title ?? "Meu Capital";
   return (
@@ -106,11 +118,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           )}
           <div className="owner">
-            <span className="avatar">PS</span>
+            <span className="avatar">{initials}</span>
             {!collapsed && (
               <div>
-                <strong>Pedro Santos</strong>
-                <span>Espaço pessoal</span>
+                <strong>{displayName}</strong>
+                <span>{email}</span>
               </div>
             )}
           </div>

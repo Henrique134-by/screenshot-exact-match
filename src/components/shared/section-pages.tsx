@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import {
   Wallet,
   ArrowDownLeft,
@@ -14,10 +15,13 @@ import {
   Globe,
   CalendarDays,
   ChevronRight,
+  LogOut,
 } from "lucide-react";
 import { PageHeading, DemoNotice, StatCard, SectionTitle } from "./page-elements";
 import { Transactions, UpcomingBills, Goals } from "@/components/dashboard/financial-lists";
 import { IncomeChart, EvolutionChart } from "@/components/dashboard/charts";
+import { useAuth } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
 
 export function FinancePage() {
   return (
@@ -280,10 +284,17 @@ export function ReportsPage() {
   );
 }
 export function SettingsPage() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    await signOut();
+    navigate({ to: "/" });
+  }
+
   return (
     <>
       <PageHeading title="Configurações" description="Um espaço pensado para você, do seu jeito." />
-      <DemoNotice />
       <div className="two-columns">
         <section className="panel feature-panel">
           <SectionTitle title="Preferências do aplicativo" subtitle="Padrões da fundação visual" />
@@ -313,18 +324,14 @@ export function SettingsPage() {
           <span className="feature-icon">
             <LockKeyhole size={26} />
           </span>
-          <h2>Privacidade em primeiro lugar</h2>
-          <p>O Meu Capital foi pensado para um único proprietário.</p>
-          <div className="phase-info inline-info">
-            <ShieldCheck size={22} />
-            <p>
-              Esta fase é apenas visual. Autenticação e armazenamento privado ainda não estão
-              ativos. Não insira informações financeiras reais.
-            </p>
-          </div>
+          <h2>Sua conta</h2>
+          <p>{user?.email ?? "Sessão ativa"}</p>
           <div className="panel-footnote">
-            Sem cadastro público · Sem dados financeiros armazenados
+            Seus dados são privados e protegidos por autenticação.
           </div>
+          <Button variant="outline" onClick={handleSignOut} className="sign-out-button">
+            <LogOut size={16} /> Sair da conta
+          </Button>
         </section>
       </div>
     </>

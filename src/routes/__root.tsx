@@ -11,6 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { AuthProvider, useAuth } from "@/lib/auth";
+import { RequireAuth } from "@/components/auth/require-auth";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -137,10 +139,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <AppShell><Outlet /></AppShell> breaks all child routes. */}
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <AuthProvider>
+        {/* Required: nested routes render here. Removing <AppShell><Outlet /></AppShell> breaks all child routes. */}
+        <AppShell>
+          <RequireAuth>
+            <Outlet />
+          </RequireAuth>
+        </AppShell>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
