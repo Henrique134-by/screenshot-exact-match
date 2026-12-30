@@ -43,6 +43,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { friendlyErrorMessage } from "@/lib/finance-api";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 const GOAL_CATEGORIES = [
   { value: "reserva", label: "Reserva de emergência", icon: ShieldCheck },
@@ -72,6 +73,19 @@ type GoalFormValues = {
 
 const emptyForm: GoalFormValues = { name: "", category: "reserva", targetAmount: "", targetDate: "", notes: "" };
 
+function NotConfiguredNotice() {
+  return (
+    <div className="panel empty-panel" role="alert">
+      <Target size={36} />
+      <h2>Conexão com o banco pendente</h2>
+      <p>
+        O Meu Capital ainda não está conectado ao banco de dados seguro. Para ativar metas reais,
+        preencha as chaves do Supabase no arquivo <strong>.env</strong> do projeto.
+      </p>
+    </div>
+  );
+}
+
 function parseMoneyInput(raw: string): number | null {
   const cleaned = raw.replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
   const value = Number.parseFloat(cleaned);
@@ -79,7 +93,7 @@ function parseMoneyInput(raw: string): number | null {
   return Math.round(value * 100);
 }
 
-function GoalsPage() {
+export function GoalsPage() {
   const queryClient = useQueryClient();
   const [formOpen, setFormOpen] = useState(false);
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
@@ -87,7 +101,11 @@ function GoalsPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Goal | null>(null);
 
-  const goalsQuery = useQuery({ queryKey: ["goals"], queryFn: fetchGoals });
+  const goalsQuery = useQuery({
+    queryKey: ["goals"],
+    queryFn: fetchGoals,
+    enabled: isSupabaseConfigured,
+  });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["goals"] });
 
@@ -158,13 +176,15 @@ function GoalsPage() {
         </Button>
       </PageHeading>
 
-      {goalsQuery.isLoading && (
+      {!isSupabaseConfigured && <NotConfiguredNotice />}
+
+      {isSupabaseConfigured && goalsQuery.isLoading && (
         <div className="panel goals-loading" role="status" aria-live="polite">
           <Loader2 size={22} className="animate-spin" /> Carregando suas metas...
         </div>
       )}
 
-      {goalsQuery.isError && (
+      {isSupabaseConfigured && goalsQuery.isError && (
         <div className="panel empty-panel" role="alert">
           <Target size={34} />
           <h2>Não foi possível carregar as metas</h2>
@@ -175,7 +195,7 @@ function GoalsPage() {
         </div>
       )}
 
-      {!goalsQuery.isLoading && !goalsQuery.isError && goals.length === 0 && (
+      {isSupabaseConfigured && !goalsQuery.isLoading && !goalsQuery.isError && goals.length === 0 && (
         <section className="panel empty-panel">
           <Target size={36} />
           <h2>Comece sua primeira meta</h2>
@@ -189,7 +209,7 @@ function GoalsPage() {
         </section>
       )}
 
-      {goals.length > 0 && (
+      {isSupabaseConfigured && goals.length > 0 && (
         <section className="panel goals-panel full-goals">
           <SectionTitle title="Um passo mais perto" subtitle="Suas metas reais, sempre atualizadas" />
           <div className="goal-grid">

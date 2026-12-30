@@ -24,6 +24,7 @@ import {
   SheetDescription,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useAuth } from "@/lib/auth";
 
 const navigation = [
   { title: "Dashboard", to: "/", icon: LayoutDashboard },

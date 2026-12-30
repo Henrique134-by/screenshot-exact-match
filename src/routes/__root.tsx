@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { AuthProvider, useAuth } from "@/lib/auth";
 import { RequireAuth } from "@/components/auth/require-auth";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -142,9 +143,7 @@ function RootComponent() {
       <AuthProvider>
         {/* Required: nested routes render here. Removing <AppShell><Outlet /></AppShell> breaks all child routes. */}
         <AppShell>
-          <RequireAuth>
-            <Outlet />
-          </RequireAuth>
+          {isSupabaseConfigured ? <RequireAuth><Outlet /></RequireAuth> : <Outlet />}
         </AppShell>
       </AuthProvider>
     </QueryClientProvider>

@@ -22,6 +22,7 @@ import {
   friendlyErrorMessage,
 } from "@/lib/finance-api";
 import { formatMoney } from "@/lib/format";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -82,7 +83,11 @@ function ContributionForm({ goalId }: { goalId: string }) {
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const accountsQuery = useQuery({ queryKey: ["accounts"], queryFn: fetchAccounts });
+  const accountsQuery = useQuery({
+    queryKey: ["accounts"],
+    queryFn: fetchAccounts,
+    enabled: isSupabaseConfigured,
+  });
   const accounts = accountsQuery.data ?? [];
 
   const mutation = useMutation({
@@ -276,7 +281,11 @@ export function AccountsSection() {
   const [error, setError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
 
-  const accountsQuery = useQuery({ queryKey: ["accounts"], queryFn: fetchAccounts });
+  const accountsQuery = useQuery({
+    queryKey: ["accounts"],
+    queryFn: fetchAccounts,
+    enabled: isSupabaseConfigured,
+  });
   const accounts = accountsQuery.data ?? [];
 
   const createMutation = useMutation({
@@ -313,13 +322,13 @@ export function AccountsSection() {
         </Button>
       </PageHeading>
 
-      {accountsQuery.isLoading && (
+      {isSupabaseConfigured && accountsQuery.isLoading && (
         <div className="panel goals-loading" role="status">
           <Loader2 size={22} className="animate-spin" /> Carregando contas...
         </div>
       )}
 
-      {accountsQuery.isError && (
+      {isSupabaseConfigured && accountsQuery.isError && (
         <div className="panel empty-panel" role="alert">
           <Wallet size={34} />
           <h2>Não foi possível carregar as contas</h2>
@@ -327,7 +336,7 @@ export function AccountsSection() {
         </div>
       )}
 
-      {!accountsQuery.isLoading && !accountsQuery.isError && accounts.length === 0 && (
+      {isSupabaseConfigured && !accountsQuery.isLoading && !accountsQuery.isError && accounts.length === 0 && (
         <section className="panel empty-panel">
           <Wallet size={36} />
           <h2>Cadastre sua primeira conta</h2>
@@ -341,7 +350,7 @@ export function AccountsSection() {
         </section>
       )}
 
-      {accounts.length > 0 && (
+      {isSupabaseConfigured && accounts.length > 0 && (
         <section className="panel">
           <SectionTitle title="Suas contas" subtitle="Toque em excluir para remover uma conta" />
           <div>
