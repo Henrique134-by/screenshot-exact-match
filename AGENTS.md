@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use the platform TanStack Start stack with React, TypeScript and Tailwind; preserve its router and generated route tree to remain deploy-compatible.
+- Keep page modules in src/routes, reusable presentation in src/components, and explicitly labeled static examples in src/data; this separates navigation, UI and future financial logic.
+- This visual foundation makes no financial writes or external data calls; real owner data requires a separate authenticated and private persistence phase.

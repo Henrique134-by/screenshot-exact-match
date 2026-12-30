@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as ContasCartoesRouteImport } from './routes/contas-cartoes'
+import { Route as FinanceiroRouteImport } from './routes/financeiro'
+import { Route as MetasRouteImport } from './routes/metas'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as TrabalhoRouteImport } from './routes/trabalho'
+import { Route as VeiculosRouteImport } from './routes/veiculos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContasCartoesRoute = ContasCartoesRouteImport.update({
+  id: '/contas-cartoes',
+  path: '/contas-cartoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceiroRoute = FinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetasRoute = MetasRouteImport.update({
+  id: '/metas',
+  path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrabalhoRoute = TrabalhoRouteImport.update({
+  id: '/trabalho',
+  path: '/trabalho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeiculosRoute = VeiculosRouteImport.update({
+  id: '/veiculos',
+  path: '/veiculos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/contas-cartoes': typeof ContasCartoesRoute
+  '/financeiro': typeof FinanceiroRoute
+  '/metas': typeof MetasRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/trabalho': typeof TrabalhoRoute
+  '/veiculos': typeof VeiculosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/contas-cartoes': typeof ContasCartoesRoute
+  '/financeiro': typeof FinanceiroRoute
+  '/metas': typeof MetasRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/trabalho': typeof TrabalhoRoute
+  '/veiculos': typeof VeiculosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/contas-cartoes': typeof ContasCartoesRoute
+  '/financeiro': typeof FinanceiroRoute
+  '/metas': typeof MetasRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/trabalho': typeof TrabalhoRoute
+  '/veiculos': typeof VeiculosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/configuracoes'
+    | '/contas-cartoes'
+    | '/financeiro'
+    | '/metas'
+    | '/relatorios'
+    | '/trabalho'
+    | '/veiculos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/configuracoes'
+    | '/contas-cartoes'
+    | '/financeiro'
+    | '/metas'
+    | '/relatorios'
+    | '/trabalho'
+    | '/veiculos'
+  id:
+    | '__root__'
+    | '/'
+    | '/configuracoes'
+    | '/contas-cartoes'
+    | '/financeiro'
+    | '/metas'
+    | '/relatorios'
+    | '/trabalho'
+    | '/veiculos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
+  ContasCartoesRoute: typeof ContasCartoesRoute
+  FinanceiroRoute: typeof FinanceiroRoute
+  MetasRoute: typeof MetasRoute
+  RelatoriosRoute: typeof RelatoriosRoute
+  TrabalhoRoute: typeof TrabalhoRoute
+  VeiculosRoute: typeof VeiculosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contas-cartoes': {
+      id: '/contas-cartoes'
+      path: '/contas-cartoes'
+      fullPath: '/contas-cartoes'
+      preLoaderRoute: typeof ContasCartoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financeiro': {
+      id: '/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof FinanceiroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metas': {
+      id: '/metas'
+      path: '/metas'
+      fullPath: '/metas'
+      preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trabalho': {
+      id: '/trabalho'
+      path: '/trabalho'
+      fullPath: '/trabalho'
+      preLoaderRoute: typeof TrabalhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veiculos': {
+      id: '/veiculos'
+      path: '/veiculos'
+      fullPath: '/veiculos'
+      preLoaderRoute: typeof VeiculosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
+  ContasCartoesRoute: ContasCartoesRoute,
+  FinanceiroRoute: FinanceiroRoute,
+  MetasRoute: MetasRoute,
+  RelatoriosRoute: RelatoriosRoute,
+  TrabalhoRoute: TrabalhoRoute,
+  VeiculosRoute: VeiculosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
